@@ -1,0 +1,27 @@
+# Java / Gradle
+.gradle/
+build/
+out/
+*.class
+HELP.md
+!gradle/wrapper/gradle-wrapper.jar
+
+# Node / React
+node_modules/
+dist/
+
+# Environment dan log
+.env
+.env.*
+!.env.example
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Isi storage (film, subtitle, cache) tidak ikut git, hanya kerangka foldernya
+storage/**
+!storage/**/
+!storage/**/.gitkeep
