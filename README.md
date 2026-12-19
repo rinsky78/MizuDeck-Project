@@ -1,4 +1,4 @@
-# Pustaka
+# MizuDeck
 
 Media server pribadi untuk menonton film dan series dari koleksi sendiri.
 File hasil unduhan dimasukkan ke folder media di server, lalu ditonton lewat browser tanpa memenuhi penyimpanan perangkat.
@@ -22,7 +22,7 @@ File hasil unduhan dimasukkan ke folder media di server, lalu ditonton lewat bro
 |---|---|
 | Backend | Java + Spring Boot (Gradle Kotlin DSL) |
 | Frontend | React + Vite (khusus PC) |
-| Database | PostgreSQL (migrasi dengan Flyway) |
+| Database | MySQL (migrasi dengan Flyway) |
 | Media | FFmpeg |
 | Metadata | TMDB API |
 | Deploy | Docker (opsional) |
@@ -30,7 +30,7 @@ File hasil unduhan dimasukkan ke folder media di server, lalu ditonton lewat bro
 ## Struktur folder
 
 ```
-pustaka/
+mizudeck/
 ├── .github/workflows/   CI
 ├── docs/                api, database, design, architecture
 ├── scripts/             dev, deploy, backup
@@ -38,7 +38,7 @@ pustaka/
 ├── storage/             media, subtitles, cache (tidak ikut git)
 ├── server/              backend Spring Boot (proyek Gradle sendiri)
 │   └── src/
-│       ├── main/java/com/pustaka/server/
+│       ├── main/java/com/mizudeck/server/
 │       │   ├── config/        keamanan, CORS, properti aplikasi
 │       │   ├── common/        exception, response, util
 │       │   ├── auth/          login dan token
@@ -75,8 +75,8 @@ Buat proyek lewat https://start.spring.io dengan:
 
 - Project: Gradle - Kotlin
 - Language: Java
-- Group: `com.pustaka`, Artifact: `server`, Package name: `com.pustaka.server`
-- Dependencies: Spring Web, Spring Security, Spring Data JPA, Validation, PostgreSQL Driver, Flyway Migration
+- Group: `com.mizudeck`, Artifact: `server`, Package name: `com.mizudeck.server`
+- Dependencies: Spring Web, Spring Security, Spring Data JPA, Validation, MySQL Driver, Flyway Migration (tambahkan juga library `flyway-mysql` di `build.gradle.kts`)
 
 Ekstrak hasilnya ke dalam folder `server/` (gabungkan dengan folder yang sudah ada, jangan menimpa kerangka paketnya).
 

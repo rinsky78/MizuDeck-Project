@@ -1,27 +1,37 @@
-# Java / Gradle
-.gradle/
-build/
-out/
-*.class
 HELP.md
+.gradle
+build/
 !gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
 
-# Node / React
-node_modules/
-dist/
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
 
-# Environment dan log
-.env
-.env.*
-!.env.example
-*.log
-
-# IDE
-.idea/
-.vscode/
+### IntelliJ IDEA ###
+.idea
+*.iws
 *.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
 
-# Isi storage (film, subtitle, cache) tidak ikut git, hanya kerangka foldernya
-storage/**
-!storage/**/
-!storage/**/.gitkeep
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
