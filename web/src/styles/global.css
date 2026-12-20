@@ -1,10 +1,6 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #0b0b0b;
-  color: #fff;
-  font-family: Barlow, Arial, sans-serif;
-}
+/* Titik masuk gaya. Diimpor sekali dari main.tsx. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./typography.css";
+@import "./shapes.css";
+@import "./components.css";

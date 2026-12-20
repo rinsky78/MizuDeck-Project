@@ -1,0 +1,158 @@
+/* Komponen dasar. Pakai lewat className. */
+
+/* Tombol */
+.btn {
+  --shape-bg: var(--c-red);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 52px; padding: 0 28px; border: 0; background: none;
+  color: var(--c-white);
+  font-family: var(--font-display); font-size: 22px; line-height: 1;
+  letter-spacing: 0.03em; text-transform: uppercase;
+}
+.btn:hover { --shape-bg: var(--c-red-hover); }
+.btn--white { --shape-bg: var(--c-white); color: var(--c-black); }
+.btn--white:hover { --shape-bg: var(--c-muted); }
+.btn--dark { --shape-bg: var(--c-ink-2); }
+.btn--dark:hover { --shape-bg: var(--c-ink); }
+.btn--sm { min-height: 44px; padding: 0 20px; font-size: 18px; }
+
+/* Label kecil */
+.tag {
+  --shape-bg: var(--c-white);
+  display: inline-block; padding: 2px 14px;
+  color: var(--c-black); font-weight: 600; font-size: 14px;
+}
+
+/* Judul halaman dan logo */
+.page-title {
+  --shape-bg: var(--c-white);
+  display: inline-block; padding: var(--space-2) 28px;
+  color: var(--c-black);
+  font-family: var(--font-display); font-size: 64px; line-height: 1;
+  letter-spacing: 0.03em; text-transform: uppercase;
+}
+.logo {
+  --shape-bg: var(--c-black);
+  display: inline-block; padding: 10px 18px;
+  color: var(--c-white);
+  font-family: var(--font-display); font-size: 36px; line-height: 1;
+  letter-spacing: 0.03em; text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+/* Menu samping (latar sidebar merah) */
+.nav-item {
+  --shape-bg: var(--c-black);
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; min-height: 48px; padding: 0 20px; border: 0; background: none;
+  color: var(--c-white); text-align: left;
+  font-family: var(--font-display); font-size: 22px; line-height: 1;
+  letter-spacing: 0.03em; text-transform: uppercase;
+}
+.nav-item.is-active, .nav-item[aria-current="page"] {
+  --shape-bg: var(--c-white);
+  color: var(--c-black); margin-left: var(--space-4); width: calc(100% - var(--space-4));
+}
+.nav-item__badge {
+  background: var(--c-black); color: var(--c-white);
+  padding: 2px 8px; font-size: 16px;
+}
+.is-active .nav-item__badge, [aria-current="page"] .nav-item__badge { background: var(--c-red); }
+
+/* Notifikasi singkat */
+.toast {
+  --shape-bg: var(--c-white);
+  position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 50;
+  padding: 14px 24px; color: var(--c-black);
+  font-family: var(--font-display); font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.toast.is-visible { opacity: 1; }
+
+/* Poster */
+.poster {
+  --tone: var(--c-red);
+  display: block; width: 100%; padding: 0; border: 0; background: none;
+  color: inherit; text-align: left;
+}
+.poster--2 { --tone: var(--c-white); }
+.poster--3 { --tone: var(--c-ink-2); }
+.poster--4 { --tone: var(--c-red-dark); }
+.poster__art {
+  position: relative; overflow: hidden; aspect-ratio: 2 / 3;
+  display: flex; align-items: flex-end; padding: 14px;
+  background: var(--tone);
+  clip-path: polygon(0 0, 100% 3%, 100% 100%, 0 97%);
+}
+.poster__art::after {
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: -8%; height: 40%;
+  background: var(--c-black); transform: rotate(-6deg);
+}
+.poster__title {
+  position: relative; z-index: 1; color: var(--c-white);
+  font-family: var(--font-display); font-size: 24px; line-height: 1.05; text-transform: uppercase;
+}
+.poster__meta { margin-top: 10px; }
+.poster__name { font-weight: 600; }
+
+/* Tombol penanda daftar tonton (taruh di dalam wadah position: relative) */
+.bookmark {
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 0;
+  background: var(--c-black); color: var(--c-white);
+  transform: skew(var(--skew));
+}
+.bookmark > * { transform: skew(calc(var(--skew) * -1)); }
+.bookmark[aria-pressed="true"] { background: var(--c-red); }
+
+/* Kartu "lanjutkan menonton" */
+.card { display: block; width: 100%; padding: 0; border: 0; background: var(--c-ink); color: inherit; text-align: left; }
+.card:hover { background: var(--c-ink-2); }
+.card__thumb { aspect-ratio: 16 / 9; background: var(--c-ink-2); clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+.card__body { padding: var(--space-3) var(--space-4) var(--space-4); }
+.card__title { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.03em; text-transform: uppercase; }
+
+/* Baris episode */
+.episode {
+  display: flex; align-items: center; gap: 20px; width: 100%;
+  padding: var(--space-3) 20px var(--space-3) var(--space-3);
+  border: 0; background: var(--c-ink); color: inherit; text-align: left;
+}
+.episode:hover { background: var(--c-ink-2); }
+.episode--current { border-left: 8px solid var(--c-red); }
+.episode__thumb { flex: none; width: 160px; height: 90px; background: var(--c-ink-2); clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+.episode__no { flex: none; width: 48px; color: var(--c-red); font-family: var(--font-display); font-size: 40px; line-height: 1; }
+.episode__info { flex: 1; }
+.episode__title { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.03em; text-transform: uppercase; }
+
+/* Bar progres: <i class="progress__fill" style="--value: 54%"> */
+.progress { height: 8px; background: var(--c-ink-2); }
+.progress__fill { display: block; height: 100%; width: var(--value, 0%); background: var(--c-red); }
+
+/* Kolom isian dan pilihan */
+.field {
+  height: 52px; padding: 0 18px;
+  border: 2px solid var(--c-white); border-left-width: 8px;
+  background: var(--c-black); color: var(--c-white);
+  font: 500 16px var(--font-body);
+}
+.field::placeholder { color: var(--c-muted); }
+.field--sm { height: 44px; }
+
+/* Sakelar: <input type="checkbox" class="switch"> */
+.switch {
+  appearance: none; -webkit-appearance: none;
+  position: relative; flex: none; width: 64px; height: 32px; margin: 0;
+  background: var(--c-ink-2); cursor: pointer; transform: skew(var(--skew));
+}
+.switch::after {
+  content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px;
+  background: var(--c-white); transition: left 0.15s;
+}
+.switch:checked { background: var(--c-red); }
+.switch:checked::after { left: 36px; }
+
+/* Utilitas */
+.visually-hidden { position: absolute; left: -9999px; }
+.hide { display: none !important; }

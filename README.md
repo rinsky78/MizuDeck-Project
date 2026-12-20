@@ -3,7 +3,6 @@
 Media server pribadi untuk menonton film dan series dari koleksi sendiri.
 File hasil unduhan dimasukkan ke folder media di server, lalu ditonton lewat browser tanpa memenuhi penyimpanan perangkat.
 
-> Proyek ini untuk penggunaan pribadi. Jangan dibuka ke publik dan jangan dibagikan ke orang lain.
 
 ## Fitur
 

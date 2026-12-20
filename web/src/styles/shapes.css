@@ -1,0 +1,23 @@
+/*
+  Bentuk miring tanpa perlu <span> tambahan:
+  latar dibuat lewat ::before yang dimiringkan, teks tetap tegak.
+  Warna latar diatur lewat variabel --shape-bg.
+*/
+.btn, .tag, .nav-item, .page-title, .logo, .toast {
+  position: relative;
+  isolation: isolate;
+}
+.btn::before, .tag::before, .nav-item::before,
+.page-title::before, .logo::before, .toast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--shape-bg, var(--c-red));
+  transform: skew(var(--skew));
+}
+
+/* Potongan bentuk untuk gambar */
+.clip-poster  { clip-path: polygon(0 0, 100% 3%, 100% 100%, 0 97%); }
+.clip-thumb   { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+.clip-episode { clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }

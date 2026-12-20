@@ -1,0 +1,32 @@
+/* Token desain MizuDeck (gaya Persona 5): warna, font, ukuran. */
+:root {
+  /* Warna */
+  --c-red: #E60012;
+  --c-red-hover: #FF2A3C;
+  --c-red-dark: #7A0010;
+  --c-black: #0B0B0B;
+  --c-ink: #1C1C1C;
+  --c-ink-2: #2B2B2B;
+  --c-white: #FFFFFF;
+  --c-muted: #B8B8B8;
+
+  /* Font */
+  --font-display: Anton, Impact, "Arial Narrow", sans-serif;
+  --font-body: Barlow, Arial, sans-serif;
+
+  /* Kemiringan khas Persona 5 */
+  --skew: -10deg;
+
+  /* Jarak */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Layout */
+  --sidebar-w: 260px;
+}

@@ -1,3 +1,10 @@
 export default function App() {
-  return <h1>MizuDeck</h1>
+  return (
+    <div style={{ padding: 40 }}>
+      <span className="page-title">Beranda</span>
+      <p style={{ marginTop: 24 }}>
+        <button className="btn">Pindai folder</button>
+      </p>
+    </div>
+  )
 }
