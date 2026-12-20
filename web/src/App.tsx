@@ -1,10 +1,13 @@
+import { media } from './api/mockData'
+import { AppShell } from './components/layout/AppShell'
+import { HomePage } from './pages/home/HomePage'
+
 export default function App() {
+  const watchlistCount = media.filter((m) => m.inWatchlist).length
+
   return (
-    <div style={{ padding: 40 }}>
-      <span className="page-title">Beranda</span>
-      <p style={{ marginTop: 24 }}>
-        <button className="btn">Pindai folder</button>
-      </p>
-    </div>
+    <AppShell watchlistCount={watchlistCount}>
+      <HomePage />
+    </AppShell>
   )
 }
